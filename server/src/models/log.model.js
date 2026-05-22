@@ -1,6 +1,6 @@
 import mongoose from "mongoose";
 
-const loggerSchema = new mongoose.Schema({
+const logSchema = new mongoose.Schema({
   application: {
     type: mongoose.Schema.Types.ObjectId,
     ref: "Application",
@@ -29,4 +29,4 @@ const loggerSchema = new mongoose.Schema({
   },
 });
 
-export default mongoose.model("Logger", loggerSchema);
+export default mongoose.model("Log", logSchema);

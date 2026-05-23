@@ -1,7 +1,8 @@
 import express from "express";
 import cors from "cors";
 import { errorHandler } from "./middleware/error.middleware.js";
-import e from "express";
+import usersRoute from "./routes/users.route.js";
+import applicationsRoute from "./routes/applications.route.js";
 
 const app = express();
 
@@ -9,12 +10,8 @@ app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-app.use("/api/users", (req, res) => {
-  res.send("API Running");
-});
-app.use("/api/applications", (req, res) => {
-  res.send("API Running");
-});
+app.use("/api/users", usersRoute);
+app.use("/api/applications", applicationsRoute);
 app.use(errorHandler);
 
 export default app;

@@ -4,6 +4,7 @@ import {
   loginUserController,
   logoutUserController,
 } from "../controllers/users.controller.js";
+import { authenticate } from "../middlewares/auth.middleware.js";
 
 const router = express.Router();
 
@@ -11,6 +12,9 @@ const router = express.Router();
 router.post("/register", registerUserController);
 //Login a user
 router.post("/login", loginUserController);
+
+//Protected routes
+router.use(authenticate);
 //Logout a user
 router.post("/logout", logoutUserController);
 

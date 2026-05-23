@@ -5,8 +5,12 @@ import {
   createApplicationController,
   deleteApplicationController,
 } from "../controllers/applications.controller.js";
+import { authenticate } from "../middlewares/auth.middleware.js";
 
 const router = express.Router();
+
+//Protected routes
+router.use(authenticate);
 
 //Get all applications
 router.get("/", getAllApplicationsController);

@@ -39,6 +39,8 @@ const loginUserController = async (req, res, next) => {
     if (!developer) {
       const error = new Error("Invalid email or password");
       error.statusCode = 401;
+      error.name = "Login Error";
+
       throw error;
     }
 
@@ -47,6 +49,7 @@ const loginUserController = async (req, res, next) => {
     if (!isPasswordValid) {
       const error = new Error("Invalid email or password");
       error.statusCode = 401;
+      error.name = "Login Error";
       throw error;
     }
 

@@ -1,5 +1,8 @@
 import { randomUUID } from "crypto";
+import jwt from "jsonwebtoken";
+import bcrypt from "bcrypt";
 import Developer from "../models/developer.model.js";
+import { config } from "../config/env.js";
 
 // Register a new user
 const registerUserController = async (req, res, next) => {
@@ -27,7 +30,39 @@ const registerUserController = async (req, res, next) => {
   }
 };
 
-const loginUserController = (req, res, next) => {};
+const loginUserController = async (req, res, next) => {
+  try {
+    const { email, password } = req.body;
+
+    // Check if email exists
+    const developer = await Developer.findOne({ email });
+    if (!developer) {
+      const error = new Error("Invalid email or password");
+      error.statusCode = 401;
+      throw error;
+    }
+
+    // Compare password with bcrypt
+    const isPasswordValid = await bcrypt.compare(password, developer.password);
+    if (!isPasswordValid) {
+      const error = new Error("Invalid email or password");
+      error.statusCode = 401;
+      throw error;
+    }
+
+    // Generate JWT token
+    const token = jwt.sign({ userId: developer._id }, config.jwtSecret, {
+      expiresIn: "1d",
+    });
+
+    res.status(200).json({
+      message: "Login successful",
+      token,
+    });
+  } catch (error) {
+    next(error);
+  }
+};
 
 const logoutUserController = (req, res, next) => {};
 

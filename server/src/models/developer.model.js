@@ -5,13 +5,19 @@ const developerSchema = new mongoose.Schema({
   username: {
     type: String,
     required: true,
-    unique: true,
     minlength: 5,
+    unique: true,
   },
   email: {
     type: String,
     required: true,
     unique: true,
+    validate: {
+      validator: function (value) {
+        return /^\S+@\S+\.\S+$/.test(value);
+      },
+      message: "Please provide a valid email address",
+    },
   },
   password: {
     type: String,

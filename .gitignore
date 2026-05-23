@@ -11,6 +11,8 @@ client/dist/
 
 # Logs
 *.log
+server/logs
+
 
 
 

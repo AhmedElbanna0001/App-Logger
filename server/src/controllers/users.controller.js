@@ -1,18 +1,10 @@
 import { randomUUID } from "crypto";
 import Developer from "../models/developer.model.js";
 
+// Register a new user
 const registerUserController = async (req, res, next) => {
   try {
     const { username, email, password } = req.body;
-
-    // Check if user already exists
-    const existingUser = await Developer.findOne({
-      email,
-    });
-
-    if (existingUser) {
-      return res.status(400).json({ message: "User already exists" });
-    }
 
     // Generate UUID for apiKey
     const apiKey = randomUUID();

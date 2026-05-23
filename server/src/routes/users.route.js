@@ -3,6 +3,7 @@ import {
   registerUserController,
   loginUserController,
   logoutUserController,
+  getCurrentUserController,
 } from "../controllers/users.controller.js";
 import { authenticate } from "../middlewares/auth.middleware.js";
 
@@ -17,5 +18,7 @@ router.post("/login", loginUserController);
 router.use(authenticate);
 //Logout a user
 router.post("/logout", logoutUserController);
+//Get current user
+router.get("/me", getCurrentUserController);
 
 export default router;

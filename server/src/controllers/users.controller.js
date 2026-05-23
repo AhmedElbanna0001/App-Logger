@@ -30,6 +30,7 @@ const registerUserController = async (req, res, next) => {
   }
 };
 
+// Login user
 const loginUserController = async (req, res, next) => {
   try {
     const { email, password } = req.body;
@@ -67,6 +68,39 @@ const loginUserController = async (req, res, next) => {
   }
 };
 
+// Logout user
 const logoutUserController = (req, res, next) => {};
 
-export { registerUserController, loginUserController, logoutUserController };
+// Get current user
+const getCurrentUserController = async (req, res, next) => {
+  try {
+    const { userId } = req;
+
+    const developer = await Developer.findById(userId);
+
+    if (!developer) {
+      const error = new Error("User not found");
+      error.statusCode = 404;
+      error.name = "Not Found Error";
+      throw error;
+    }
+
+    res.status(200).json({
+      message: "User retrieved successfully",
+      user: {
+        username: developer.username,
+        email: developer.email,
+        apiKey: developer.apiKey,
+      },
+    });
+  } catch (error) {
+    next(error);
+  }
+};
+
+export {
+  registerUserController,
+  getCurrentUserController,
+  loginUserController,
+  logoutUserController,
+};

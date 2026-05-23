@@ -15,7 +15,9 @@ export const authenticate = (req, res, next) => {
 
     // Check if header follows "Bearer token" format
     if (!authHeader.startsWith("Bearer ")) {
-      const error = new Error("Invalid authorization header format. Expected 'Bearer <token>'");
+      const error = new Error(
+        "Invalid authorization header format. Expected 'Bearer <token>'",
+      );
       error.statusCode = 401;
       error.name = "AuthenticationError";
       throw error;

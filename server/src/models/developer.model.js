@@ -6,6 +6,7 @@ const developerSchema = new mongoose.Schema({
     type: String,
     required: true,
     unique: true,
+    minlength: 5,
   },
   email: {
     type: String,
@@ -15,6 +16,15 @@ const developerSchema = new mongoose.Schema({
   password: {
     type: String,
     required: true,
+    validate: {
+      validator: function (value) {
+        return /^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[#?!@$%^&*-]).{8,}$/.test(
+          value,
+        );
+      },
+      message:
+        "Password must be at least 8 characters and contain at least one uppercase letter, one lowercase letter, one digit, and one special character",
+    },
   },
   apiKey: {
     type: String,
@@ -25,14 +35,13 @@ const developerSchema = new mongoose.Schema({
 
 // Hash password before saving
 developerSchema.pre("save", async function (next) {
-  if (!this.isModified("password")) return next();
+  if (!this.isModified("password")) return;
 
   try {
     const salt = await bcrypt.genSalt(10);
     this.password = await bcrypt.hash(this.password, salt);
-    next();
   } catch (err) {
-    next(err);
+    throw new Error("Failed to hash password", err.message);
   }
 });
 

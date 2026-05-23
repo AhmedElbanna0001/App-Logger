@@ -1,6 +1,6 @@
 import express from "express";
 import {
-  regiterUserController,
+  registerUserController,
   loginUserController,
   logoutUserController,
 } from "../controllers/users.controller.js";
@@ -8,7 +8,7 @@ import {
 const router = express.Router();
 
 //Register a new user
-router.post("/register", regiterUserController);
+router.post("/register", registerUserController);
 //Login a user
 router.post("/login", loginUserController);
 //Logout a user

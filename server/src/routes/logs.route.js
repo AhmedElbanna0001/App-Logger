@@ -11,7 +11,7 @@ const router = express.Router();
 router.use(authenticate);
 
 //Get all logs of an application
-router.get("/", getAllLogsController);
+router.get("/:appName", getAllLogsController);
 //Post a log to an application
 router.post("/", postLogController);
 

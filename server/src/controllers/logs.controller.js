@@ -1,5 +1,6 @@
 import Application from "../models/application.model.js";
 import Log from "../models/log.model.js";
+import Developer from "../models/developer.model.js";
 
 const getAllLogsController = async (req, res, next) => {
   try {
@@ -93,6 +94,93 @@ const getAllLogsController = async (req, res, next) => {
   }
 };
 
-const postLogController = (req, res, next) => {};
+const postLogController = async (req, res, next) => {
+  try {
+    const { appName } = req.params;
+    const apiKeyFromHeader = req.headers["x-api-key"];
+    const { message, level } = req.body;
+
+    // Validate API key header is provided
+    if (!apiKeyFromHeader) {
+      const error = new Error("API key not provided in x-api-key header");
+      error.statusCode = 401;
+      error.name = "UnauthorizedError";
+      throw error;
+    }
+
+    // Validate required fields
+    if (!message || !level) {
+      const error = new Error("Message and level are required");
+      error.statusCode = 400;
+      error.name = "ValidationError";
+      throw error;
+    }
+
+    // Validate level is valid
+    if (!["INFO", "WARN", "ERROR"].includes(level)) {
+      const error = new Error("Invalid level. Use 'INFO', 'WARN', or 'ERROR'");
+      error.statusCode = 400;
+      error.name = "ValidationError";
+      throw error;
+    }
+
+    // Find application by name
+    const application = await Application.findOne({ name: appName }).populate(
+      "developer",
+    );
+
+    if (!application) {
+      const error = new Error("Application not found");
+      error.statusCode = 404;
+      error.name = "NotFoundError";
+      throw error;
+    }
+
+    // Get developer's API key
+    const developer = application.developer;
+    const developerApiKey = developer.apiKey;
+
+    // Compare API keys
+    if (apiKeyFromHeader !== developerApiKey) {
+      const error = new Error(
+        "Invalid API key. The provided API key does not belong to this application",
+      );
+      error.statusCode = 403;
+      error.name = "ForbiddenError";
+      throw error;
+    }
+
+    // Check if log with same message and level already exists
+    const existingLog = await Log.findOne({
+      application: application._id,
+      message,
+      level,
+    });
+
+    let log;
+    if (existingLog) {
+      // Increment count if log exists
+      existingLog.count += 1;
+      existingLog.updatedAt = new Date();
+      log = await existingLog.save();
+    } else {
+      // Create new log if it doesn't exist
+      log = new Log({
+        application: application._id,
+        message,
+        level,
+      });
+      await log.save();
+    }
+
+    return res.status(201).json({
+      success: true,
+      message: "Log created successfully",
+      data: log,
+    });
+  } catch (err) {
+    next(err);
+  }
+};
 
 export { getAllLogsController, postLogController };

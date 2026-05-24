@@ -13,6 +13,6 @@ router.use(authenticate);
 //Get all logs of an application
 router.get("/:appName", getAllLogsController);
 //Post a log to an application
-router.post("/", postLogController);
+router.post("/:appName", postLogController);
 
 export default router;

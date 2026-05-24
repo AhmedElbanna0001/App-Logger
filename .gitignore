@@ -22,3 +22,6 @@ server/logs
 
 #github files
 .github/
+
+#AI Agents
+AGENTS.md

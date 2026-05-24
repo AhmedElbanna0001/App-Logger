@@ -4,7 +4,7 @@ import Developer from "../models/developer.model.js";
 
 const getAllLogsController = async (req, res, next) => {
   try {
-    const { appName } = req.params;
+    const { name } = req.params;
     const { page = 1, limit = 10, sort = "recent", level, search } = req.query;
 
     // Validate query parameters
@@ -28,7 +28,7 @@ const getAllLogsController = async (req, res, next) => {
     }
 
     // Find application by name
-    const application = await Application.findOne({ name: appName });
+    const application = await Application.findOne({ name: name });
 
     if (!application) {
       const error = new Error("Application not found");
@@ -96,7 +96,7 @@ const getAllLogsController = async (req, res, next) => {
 
 const postLogController = async (req, res, next) => {
   try {
-    const { appName } = req.params;
+    const { name } = req.params;
     const apiKeyFromHeader = req.headers["x-api-key"];
     const { message, level } = req.body;
 
@@ -125,7 +125,7 @@ const postLogController = async (req, res, next) => {
     }
 
     // Find application by name
-    const application = await Application.findOne({ name: appName }).populate(
+    const application = await Application.findOne({ name: name }).populate(
       "developer",
     );
 

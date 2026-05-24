@@ -22,6 +22,17 @@ const registerUserController = async (req, res, next) => {
 
     await newDeveloper.save();
 
+    // Generate JWT token with 1 day expiry
+    const token = jwt.sign({ userId: newDeveloper._id }, config.jwtSecret, {
+      expiresIn: "1d",
+    });
+
+    // Set token to httpOnly cookie with 1 day expiry
+    res.cookie("token", token, {
+      httpOnly: true,
+      maxAge: 24 * 60 * 60 * 1000,
+    });
+
     res.status(201).json({
       message: "User registered successfully",
     });
@@ -58,10 +69,12 @@ const loginUserController = async (req, res, next) => {
     const token = jwt.sign({ userId: developer._id }, config.jwtSecret, {
       expiresIn: "1d",
     });
-
+    res.cookie("token", token, {
+      httpOnly: true,
+      maxAge: 24 * 60 * 60 * 1000,
+    });
     res.status(200).json({
       message: "Login successful",
-      token,
     });
   } catch (error) {
     next(error);
@@ -69,7 +82,16 @@ const loginUserController = async (req, res, next) => {
 };
 
 // Logout user
-const logoutUserController = (req, res, next) => {};
+const logoutUserController = async (req, res, next) => {
+  try {
+    res.clearCookie("token");
+    res.status(200).json({
+      message: "Logout successful",
+    });
+  } catch (error) {
+    next(error);
+  }
+};
 
 // Get current user
 const getCurrentUserController = async (req, res, next) => {

@@ -43,13 +43,15 @@ export function RegisterPage() {
   return (
     <AuthLayout
       title="Create account"
-      subtitle="Register once and your session token will be stored securely in an httpOnly cookie."
+      subtitle="Fill out the form below to get started"
       alternateText="Already have an account?"
       alternateLink={{ href: "/login", label: "Sign in" }}
     >
       <form className="space-y-5" onSubmit={handleSubmit}>
         <label className="block">
-          <span className="mb-2 block text-sm font-medium text-slate-700">Username</span>
+          <span className="mb-2 block text-sm font-medium text-slate-700">
+            Username
+          </span>
           <input
             required
             minLength={5}
@@ -63,7 +65,9 @@ export function RegisterPage() {
         </label>
 
         <label className="block">
-          <span className="mb-2 block text-sm font-medium text-slate-700">Email</span>
+          <span className="mb-2 block text-sm font-medium text-slate-700">
+            Email
+          </span>
           <input
             required
             type="email"
@@ -76,7 +80,9 @@ export function RegisterPage() {
         </label>
 
         <label className="block">
-          <span className="mb-2 block text-sm font-medium text-slate-700">Password</span>
+          <span className="mb-2 block text-sm font-medium text-slate-700">
+            Password
+          </span>
           <input
             required
             minLength={8}
@@ -90,7 +96,11 @@ export function RegisterPage() {
         </label>
 
         {error ? (
-          <StatusMessage title="Registration failed" message={error} tone="error" />
+          <StatusMessage
+            title="Registration failed"
+            message={error}
+            tone="error"
+          />
         ) : null}
 
         <button

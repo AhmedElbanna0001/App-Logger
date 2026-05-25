@@ -31,6 +31,7 @@ const registerUserController = async (req, res, next) => {
     res.cookie("token", token, {
       httpOnly: true,
       maxAge: 24 * 60 * 60 * 1000,
+      sameSite: "none",
     });
 
     res.status(201).json({
@@ -72,6 +73,7 @@ const loginUserController = async (req, res, next) => {
     res.cookie("token", token, {
       httpOnly: true,
       maxAge: 24 * 60 * 60 * 1000,
+      sameSite: "none",
     });
     res.status(200).json({
       message: "Login successful",

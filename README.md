@@ -108,7 +108,7 @@ const logger = require("astro-logger-sdk");
 logger.init({
   apiKey: "your_api_key", // found in your dashboard under Account
   appName: "your-app-name",
-  baseUrl: "https://your-deployed-api.com",
+  baseUrl: "https://app-logger-60sd.onrender.com/",
 });
 
 const result = await logger.log({ message: "Server started", level: "INFO" });
@@ -120,7 +120,7 @@ if (!result.success) {
 
 Supported log levels: `INFO` · `WARN` · `ERROR`
 
-Full SDK documentation is available in the [SDK repository](SDK_REPO_LINK).
+Full SDK documentation is available in the [GitHub — astro-logger-sdk](https://github.com/AhmedElbanna0001/astro-logger-sdk).
 
 ---
 
@@ -149,8 +149,9 @@ Full SDK documentation is available in the [SDK repository](SDK_REPO_LINK).
 │   │   ├── middleware/
 │   │   ├── models/
 │   │   ├── routes/
-│   │   └── utils/
+│   │
 │   └── server.js
+|   |__ app.js
 │
 └── frontend/
     └── src/
@@ -159,6 +160,8 @@ Full SDK documentation is available in the [SDK repository](SDK_REPO_LINK).
         ├── context/
         ├── hooks/
         └── pages/
+        ├── routes/
+        └── lib/
 ```
 
 ---

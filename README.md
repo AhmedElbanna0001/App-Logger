@@ -2,7 +2,7 @@
 
 A full-stack logging platform for application developers. Collect, manage, and analyze logs from any Node.js application through a clean dashboard and a lightweight SDK.
 
-**Live Demo:** [LINK_TO_LIVE_DEMO]  
+**Live Demo:** [LiveDemo] (https://app-logger.vercel.app/)
 **SDK Package:** [npm — astro-logger-sdk](https://www.npmjs.com/package/astro-logger-sdk)  
 **SDK Repository:** [GitHub — astro-logger-sdk](https://github.com/AhmedElbanna0001/astro-logger-sdk)
 

@@ -45,13 +45,15 @@ export function LoginPage() {
   return (
     <AuthLayout
       title="Welcome back"
-      subtitle="Sign in to manage your applications, inspect logs, and retrieve your API key."
+      subtitle="Sign in to manage your applications and inspect logs."
       alternateText="Need an account?"
       alternateLink={{ href: "/register", label: "Create one" }}
     >
       <form className="space-y-5" onSubmit={handleSubmit}>
         <label className="block">
-          <span className="mb-2 block text-sm font-medium text-slate-700">Email</span>
+          <span className="mb-2 block text-sm font-medium text-slate-700">
+            Email
+          </span>
           <input
             required
             type="email"
@@ -64,7 +66,9 @@ export function LoginPage() {
         </label>
 
         <label className="block">
-          <span className="mb-2 block text-sm font-medium text-slate-700">Password</span>
+          <span className="mb-2 block text-sm font-medium text-slate-700">
+            Password
+          </span>
           <input
             required
             type="password"

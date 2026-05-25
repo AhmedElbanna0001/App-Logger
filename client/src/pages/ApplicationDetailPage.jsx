@@ -21,8 +21,11 @@ const getValidLevel = (value) =>
 export function ApplicationDetailPage() {
   const { name = "" } = useParams();
   const [searchParams, setSearchParams] = useSearchParams();
-  const { application, isLoading: isApplicationLoading, error: applicationError } =
-    useApplicationDetails(name);
+  const {
+    application,
+    isLoading: isApplicationLoading,
+    error: applicationError,
+  } = useApplicationDetails(name);
 
   const currentSearch = searchParams.get("search") || "";
   const [searchInput, setSearchInput] = useState(currentSearch);
@@ -67,10 +70,12 @@ export function ApplicationDetailPage() {
     return params;
   }, [currentLevel, currentPage, currentSort, debouncedSearch]);
 
-  const { logs, pagination, isLoading: isLogsLoading, error: logsError } = useLogs(
-    name,
-    logParams,
-  );
+  const {
+    logs,
+    pagination,
+    isLoading: isLogsLoading,
+    error: logsError,
+  } = useLogs(name, logParams);
 
   const updateParams = (updates) => {
     const nextParams = new URLSearchParams(searchParams);
@@ -102,7 +107,10 @@ export function ApplicationDetailPage() {
   return (
     <div className="space-y-6">
       <section className="rounded-[28px] border border-slate-200 bg-white p-6 shadow-sm">
-        <Link to="/" className="text-sm font-medium text-slate-500 transition hover:text-slate-900">
+        <Link
+          to="/"
+          className="text-sm font-medium text-slate-500 transition hover:text-slate-900"
+        >
           Back to dashboard
         </Link>
 
@@ -127,10 +135,6 @@ export function ApplicationDetailPage() {
               <h1 className="mt-3 text-3xl font-semibold tracking-tight text-slate-950">
                 {application?.name}
               </h1>
-              <p className="mt-3 text-sm leading-7 text-slate-500">
-                Review aggregated logs, adjust sort order, and narrow results with
-                filters that map directly to your backend query parameters.
-              </p>
             </div>
 
             <div className="rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-500">
@@ -144,7 +148,9 @@ export function ApplicationDetailPage() {
       <section className="rounded-[28px] border border-slate-200 bg-white p-6 shadow-sm">
         <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
           <div>
-            <p className="text-sm uppercase tracking-[0.24em] text-slate-400">Logs</p>
+            <p className="text-sm uppercase tracking-[0.24em] text-slate-400">
+              Logs
+            </p>
             <h2 className="mt-3 text-2xl font-semibold tracking-tight text-slate-950">
               Aggregated application events
             </h2>
@@ -214,7 +220,11 @@ export function ApplicationDetailPage() {
 
         {logsError ? (
           <div className="mt-6">
-            <StatusMessage title="Unable to load logs" message={logsError} tone="error" />
+            <StatusMessage
+              title="Unable to load logs"
+              message={logsError}
+              tone="error"
+            />
           </div>
         ) : isLogsLoading ? (
           <div className="mt-6">
@@ -237,8 +247,12 @@ export function ApplicationDetailPage() {
                       <th className="px-4 py-4 font-semibold">Message</th>
                       <th className="px-4 py-4 font-semibold">Level</th>
                       <th className="px-4 py-4 font-semibold">Count</th>
-                      <th className="px-4 py-4 font-semibold">First occurrence</th>
-                      <th className="px-4 py-4 font-semibold">Last occurrence</th>
+                      <th className="px-4 py-4 font-semibold">
+                        First occurrence
+                      </th>
+                      <th className="px-4 py-4 font-semibold">
+                        Last occurrence
+                      </th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-200 bg-white">

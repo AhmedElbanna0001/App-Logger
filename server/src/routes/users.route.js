@@ -14,11 +14,9 @@ router.post("/register", registerUserController);
 //Login a user
 router.post("/login", loginUserController);
 
-//Protected routes
-router.use(authenticate);
 //Logout a user
-router.post("/logout", logoutUserController);
+router.post("/logout", authenticate, logoutUserController);
 //Get current user
-router.get("/me", getCurrentUserController);
+router.get("/me", authenticate, getCurrentUserController);
 
 export default router;

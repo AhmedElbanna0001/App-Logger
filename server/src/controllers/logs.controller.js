@@ -97,6 +97,8 @@ const getAllLogsController = async (req, res, next) => {
 const postLogController = async (req, res, next) => {
   try {
     const { name } = req.params;
+    console.log(name);
+
     const apiKeyFromHeader = req.headers["x-api-key"];
     const { message, level } = req.body;
 

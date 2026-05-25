@@ -8,17 +8,13 @@ import {
 import { authenticate } from "../middlewares/auth.middleware.js";
 
 const router = express.Router();
-
-//Protected routes
-router.use(authenticate);
-
 //Get all applications
-router.get("/", getAllApplicationsController);
+router.get("/", authenticate, getAllApplicationsController);
 //Get an application by name
-router.get("/:name", getApplicationByNameController);
+router.get("/:name", authenticate, getApplicationByNameController);
 //Create an application
-router.post("/", createApplicationController);
+router.post("/", authenticate, createApplicationController);
 //Delete an application
-router.delete("/:name", deleteApplicationController);
+router.delete("/:name", authenticate, deleteApplicationController);
 
 export default router;
